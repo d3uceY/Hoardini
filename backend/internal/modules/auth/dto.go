@@ -61,7 +61,7 @@ type MessageResponse struct {
 	Message string `json:"message"`
 }
 
-func accountResponse(account Account) AccountResponse {
+func NewAccountResponse(account Account) AccountResponse {
 	return AccountResponse{
 		ID:            account.ID.String(),
 		Name:          account.Name,

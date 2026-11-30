@@ -82,7 +82,7 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (AuthRespon
 		Name:         name,
 		Email:        normalizeEmail(req.Email),
 		PasswordHash: hash,
-		Role:         RoleUser,
+		Role:         authn.RoleUser,
 	})
 	if errors.Is(err, ErrDuplicateEmail) {
 		return AuthResponse{}, apperror.Conflict("An account with that email already exists")
@@ -99,7 +99,7 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (AuthRespon
 	if err != nil {
 		return AuthResponse{}, err
 	}
-	return AuthResponse{User: accountResponse(account), Tokens: session}, nil
+	return AuthResponse{User: NewAccountResponse(account), Tokens: session}, nil
 }
 
 func (s *Service) Login(ctx context.Context, req LoginRequest) (AuthResponse, error) {
@@ -125,7 +125,7 @@ func (s *Service) Login(ctx context.Context, req LoginRequest) (AuthResponse, er
 	if err != nil {
 		return AuthResponse{}, err
 	}
-	return AuthResponse{User: accountResponse(account), Tokens: session}, nil
+	return AuthResponse{User: NewAccountResponse(account), Tokens: session}, nil
 }
 
 func (s *Service) Refresh(ctx context.Context, req RefreshRequest) (AuthResponse, error) {
@@ -149,7 +149,7 @@ func (s *Service) Refresh(ctx context.Context, req RefreshRequest) (AuthResponse
 	if err != nil {
 		return AuthResponse{}, err
 	}
-	return AuthResponse{User: accountResponse(account), Tokens: session}, nil
+	return AuthResponse{User: NewAccountResponse(account), Tokens: session}, nil
 }
 
 func (s *Service) Logout(ctx context.Context, req LogoutRequest) error {
@@ -212,12 +212,8 @@ func (s *Service) VerifyEmail(ctx context.Context, req VerifyEmailRequest) error
 	return nil
 }
 
-func (s *Service) ResendVerification(ctx context.Context, userID string) error {
-	id, err := parseUserID(userID)
-	if err != nil {
-		return apperror.Unauthorized("The access token subject is invalid")
-	}
-	account, err := s.repo.GetAccountByID(ctx, id)
+func (s *Service) ResendVerification(ctx context.Context, userID uuid.UUID) error {
+	account, err := s.repo.GetAccountByID(ctx, userID)
 	if errors.Is(err, ErrAccountNotFound) {
 		return apperror.Unauthorized("The account is no longer available")
 	}
@@ -233,19 +229,15 @@ func (s *Service) ResendVerification(ctx context.Context, userID string) error {
 	return nil
 }
 
-func (s *Service) Me(ctx context.Context, userID string) (AccountResponse, error) {
-	id, err := parseUserID(userID)
-	if err != nil {
-		return AccountResponse{}, apperror.Unauthorized("The access token subject is invalid")
-	}
-	account, err := s.repo.GetAccountByID(ctx, id)
+func (s *Service) Me(ctx context.Context, userID uuid.UUID) (AccountResponse, error) {
+	account, err := s.repo.GetAccountByID(ctx, userID)
 	if errors.Is(err, ErrAccountNotFound) {
 		return AccountResponse{}, apperror.NotFound("Account not found")
 	}
 	if err != nil {
 		return AccountResponse{}, apperror.Internal(err)
 	}
-	return accountResponse(account), nil
+	return NewAccountResponse(account), nil
 }
 
 func (s *Service) issueSession(ctx context.Context, account Account) (SessionResponse, error) {
@@ -262,7 +254,7 @@ func (s *Service) issueSession(ctx context.Context, account Account) (SessionRes
 		return SessionResponse{}, apperror.Internal(err)
 	}
 	return SessionResponse{
-		AccessToken:      access.Value,
+		AccessToken:      access,
 		RefreshToken:     rawRefresh,
 		TokenType:        "Bearer",
 		ExpiresIn:        int64(s.opts.AccessTTL.Seconds()),
@@ -296,8 +288,4 @@ func (s *Service) sendPasswordReset(ctx context.Context, account Account) error 
 
 func normalizeEmail(email string) string {
 	return strings.ToLower(strings.TrimSpace(email))
-}
-
-func parseUserID(value string) (uuid.UUID, error) {
-	return uuid.Parse(value)
 }

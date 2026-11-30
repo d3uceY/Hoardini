@@ -8,21 +8,22 @@ import (
 
 	"github.com/google/uuid"
 
+	"github.com/d3uceY/Hoardini/backend/internal/modules/auth"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/apperror"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/authn"
 )
 
 type fakeRepository struct {
-	users map[uuid.UUID]User
+	users map[uuid.UUID]auth.Account
 	order []uuid.UUID
 }
 
 func newFakeRepository() *fakeRepository {
-	return &fakeRepository{users: make(map[uuid.UUID]User)}
+	return &fakeRepository{users: make(map[uuid.UUID]auth.Account)}
 }
 
-func (r *fakeRepository) add(name, email, role string) User {
-	user := User{
+func (r *fakeRepository) add(name, email, role string) auth.Account {
+	user := auth.Account{
 		ID:        uuid.New(),
 		Name:      name,
 		Email:     email,
@@ -35,16 +36,16 @@ func (r *fakeRepository) add(name, email, role string) User {
 	return user
 }
 
-func (r *fakeRepository) List(_ context.Context, limit, offset int32) ([]User, error) {
+func (r *fakeRepository) List(_ context.Context, limit, offset int32) ([]auth.Account, error) {
 	start := int(offset)
 	if start >= len(r.order) {
-		return []User{}, nil
+		return []auth.Account{}, nil
 	}
 	end := start + int(limit)
 	if end > len(r.order) {
 		end = len(r.order)
 	}
-	result := make([]User, 0, end-start)
+	result := make([]auth.Account, 0, end-start)
 	for _, id := range r.order[start:end] {
 		result = append(result, r.users[id])
 	}
@@ -55,18 +56,18 @@ func (r *fakeRepository) Count(_ context.Context) (int64, error) {
 	return int64(len(r.users)), nil
 }
 
-func (r *fakeRepository) GetByID(_ context.Context, id uuid.UUID) (User, error) {
+func (r *fakeRepository) GetByID(_ context.Context, id uuid.UUID) (auth.Account, error) {
 	user, ok := r.users[id]
 	if !ok {
-		return User{}, ErrNotFound
+		return auth.Account{}, ErrNotFound
 	}
 	return user, nil
 }
 
-func (r *fakeRepository) UpdateName(_ context.Context, id uuid.UUID, name string) (User, error) {
+func (r *fakeRepository) UpdateName(_ context.Context, id uuid.UUID, name string) (auth.Account, error) {
 	user, ok := r.users[id]
 	if !ok {
-		return User{}, ErrNotFound
+		return auth.Account{}, ErrNotFound
 	}
 	user.Name = name
 	user.UpdatedAt = time.Now().UTC()

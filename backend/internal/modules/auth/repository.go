@@ -55,7 +55,7 @@ func (r *PostgresRepository) CreateAccount(ctx context.Context, params CreateAcc
 		}
 		return Account{}, fmt.Errorf("create account: %w", err)
 	}
-	return accountFromRow(row), nil
+	return AccountFromRow(row), nil
 }
 
 func (r *PostgresRepository) GetAccountByID(ctx context.Context, id uuid.UUID) (Account, error) {
@@ -66,7 +66,7 @@ func (r *PostgresRepository) GetAccountByID(ctx context.Context, id uuid.UUID) (
 	if err != nil {
 		return Account{}, fmt.Errorf("get account by id: %w", err)
 	}
-	return accountFromRow(row), nil
+	return AccountFromRow(row), nil
 }
 
 func (r *PostgresRepository) GetAccountByEmail(ctx context.Context, email string) (Account, error) {
@@ -77,7 +77,7 @@ func (r *PostgresRepository) GetAccountByEmail(ctx context.Context, email string
 	if err != nil {
 		return Account{}, fmt.Errorf("get account by email: %w", err)
 	}
-	return accountFromRow(row), nil
+	return AccountFromRow(row), nil
 }
 
 func (r *PostgresRepository) MarkEmailVerified(ctx context.Context, id uuid.UUID) error {
@@ -186,7 +186,8 @@ func (r *PostgresRepository) ConsumePasswordResetToken(ctx context.Context, toke
 	return userID, nil
 }
 
-func accountFromRow(row generated.User) Account {
+// AccountFromRow maps a users row to the auth account view.
+func AccountFromRow(row generated.User) Account {
 	var verifiedAt *time.Time
 	if row.EmailVerifiedAt.Valid {
 		value := row.EmailVerifiedAt.Time
