@@ -28,8 +28,3 @@ func RateLimit(storage fiber.Storage, prefix string, maxRequests int, window tim
 		},
 	})
 }
-
-// RouteRateLimit is the common case for auth endpoints.
-func RouteRateLimit(storage fiber.Storage, prefix string, max int, window time.Duration) fiber.Handler {
-	return RateLimit(storage, prefix, max, window, nil)
-}
