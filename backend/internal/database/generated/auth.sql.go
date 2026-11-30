@@ -67,9 +67,9 @@ RETURNING id, user_id, token_hash, expires_at, used_at, created_at
 `
 
 type CreateEmailVerificationTokenParams struct {
-	UserID    uuid.UUID `json:"user_id"`
-	TokenHash []byte    `json:"token_hash"`
-	ExpiresAt time.Time `json:"expires_at"`
+	UserID    uuid.UUID
+	TokenHash []byte
+	ExpiresAt time.Time
 }
 
 func (q *Queries) CreateEmailVerificationToken(ctx context.Context, arg CreateEmailVerificationTokenParams) (EmailVerificationToken, error) {
@@ -93,9 +93,9 @@ RETURNING id, user_id, token_hash, expires_at, used_at, created_at
 `
 
 type CreatePasswordResetTokenParams struct {
-	UserID    uuid.UUID `json:"user_id"`
-	TokenHash []byte    `json:"token_hash"`
-	ExpiresAt time.Time `json:"expires_at"`
+	UserID    uuid.UUID
+	TokenHash []byte
+	ExpiresAt time.Time
 }
 
 func (q *Queries) CreatePasswordResetToken(ctx context.Context, arg CreatePasswordResetTokenParams) (PasswordResetToken, error) {
@@ -119,9 +119,9 @@ RETURNING id, user_id, token_hash, expires_at, revoked_at, created_at
 `
 
 type CreateRefreshTokenParams struct {
-	UserID    uuid.UUID `json:"user_id"`
-	TokenHash []byte    `json:"token_hash"`
-	ExpiresAt time.Time `json:"expires_at"`
+	UserID    uuid.UUID
+	TokenHash []byte
+	ExpiresAt time.Time
 }
 
 func (q *Queries) CreateRefreshToken(ctx context.Context, arg CreateRefreshTokenParams) (RefreshToken, error) {
