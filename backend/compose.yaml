@@ -1,0 +1,35 @@
+name: hoardini
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: hoardini
+      POSTGRES_PASSWORD: hoardini_dev
+      POSTGRES_DB: hoardini
+    ports:
+      - "5433:5432"
+    volumes:
+      - hoardini_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hoardini -d hoardini"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - hoardini_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  hoardini_postgres:
+  hoardini_redis:
