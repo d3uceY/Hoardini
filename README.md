@@ -15,6 +15,15 @@ Start here: [backend/README.md](backend/README.md)
 
 ## Frontend
 
-The `frontend/` React + TypeScript application can be added beside `backend/` and point
-at `http://localhost:8080/api/v1`. The API is CORS-allowlisted by origin and deploys
+The `frontend/` app is built with Vite, React, TypeScript, the React Compiler, and
+Tailwind CSS v4. It lives beside `backend/` and will use the API at
+`http://localhost:8080/api/v1`. The API is CORS-allowlisted by origin and deploys
 separately.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Useful commands: `npm run build`, `npm run lint`, and `npm run preview`.
