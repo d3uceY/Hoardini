@@ -299,7 +299,7 @@ func TestRegisterCreatesAccountSessionAndVerificationEmail(t *testing.T) {
 	if err := fixture.service.VerifyEmail(context.Background(), VerifyEmailRequest{Token: message.token}); err != nil {
 		t.Fatalf("VerifyEmail() error = %v", err)
 	}
-	self, err := fixture.service.Me(context.Background(), result.User.ID)
+	self, err := fixture.service.Me(context.Background(), uuid.MustParse(result.User.ID))
 	if err != nil {
 		t.Fatalf("Me() error = %v", err)
 	}
@@ -451,7 +451,7 @@ func TestResendVerificationReplacesPreviousToken(t *testing.T) {
 	result := fixture.register(t)
 	first, _ := fixture.mail.take("verify")
 
-	if err := fixture.service.ResendVerification(context.Background(), result.User.ID); err != nil {
+	if err := fixture.service.ResendVerification(context.Background(), uuid.MustParse(result.User.ID)); err != nil {
 		t.Fatalf("ResendVerification() error = %v", err)
 	}
 	second, ok := fixture.mail.take("verify")
@@ -464,7 +464,7 @@ func TestResendVerificationReplacesPreviousToken(t *testing.T) {
 	if err := fixture.service.VerifyEmail(context.Background(), VerifyEmailRequest{Token: second.token}); err != nil {
 		t.Fatalf("new verification token error = %v", err)
 	}
-	if err := fixture.service.ResendVerification(context.Background(), result.User.ID); err == nil {
+	if err := fixture.service.ResendVerification(context.Background(), uuid.MustParse(result.User.ID)); err == nil {
 		t.Fatal("resend should fail once verified")
 	}
 }

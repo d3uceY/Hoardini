@@ -5,13 +5,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-
-	"github.com/d3uceY/Hoardini/backend/internal/platform/authn"
-)
-
-const (
-	RoleUser  = authn.RoleUser
-	RoleAdmin = authn.RoleAdmin
 )
 
 var (

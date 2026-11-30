@@ -22,11 +22,11 @@ func TestManagerIssuesAndParsesAccessToken(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Issue() error = %v", err)
 	}
-	if issued.Value == "" || !issued.ExpiresAt.Equal(fixed.Add(time.Minute)) {
-		t.Fatalf("unexpected issued token: %+v", issued)
+	if issued == "" {
+		t.Fatal("Issue() returned an empty token")
 	}
 
-	principal, err := manager.Parse(issued.Value)
+	principal, err := manager.Parse(issued)
 	if err != nil {
 		t.Fatalf("Parse() error = %v", err)
 	}
@@ -48,12 +48,12 @@ func TestManagerRejectsExpiredAndTamperedTokens(t *testing.T) {
 	}
 
 	manager.now = func() time.Time { return fixed.Add(2 * time.Minute) }
-	if _, err := manager.Parse(issued.Value); !errors.Is(err, ErrInvalidToken) {
+	if _, err := manager.Parse(issued); !errors.Is(err, ErrInvalidToken) {
 		t.Fatalf("expired token error = %v", err)
 	}
 
 	manager.now = func() time.Time { return fixed }
-	if _, err := manager.Parse(issued.Value + "x"); !errors.Is(err, ErrInvalidToken) {
+	if _, err := manager.Parse(issued + "x"); !errors.Is(err, ErrInvalidToken) {
 		t.Fatalf("tampered token error = %v", err)
 	}
 }
@@ -65,7 +65,7 @@ func TestManagerRejectsWrongIssuer(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Issue() error = %v", err)
 	}
-	if _, err := second.Parse(issued.Value); !errors.Is(err, ErrInvalidToken) {
+	if _, err := second.Parse(issued); !errors.Is(err, ErrInvalidToken) {
 		t.Fatalf("wrong issuer error = %v", err)
 	}
 }

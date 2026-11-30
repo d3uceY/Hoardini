@@ -27,11 +27,6 @@ type Principal struct {
 	Role   string
 }
 
-type AccessToken struct {
-	Value     string
-	ExpiresAt time.Time
-}
-
 type Manager struct {
 	secret []byte
 	issuer string
@@ -63,7 +58,7 @@ type claims struct {
 	jwt.RegisteredClaims
 }
 
-func (m *Manager) Issue(userID uuid.UUID, role string) (AccessToken, error) {
+func (m *Manager) Issue(userID uuid.UUID, role string) (string, error) {
 	now := m.now().UTC()
 	expiresAt := now.Add(m.ttl)
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims{
@@ -79,9 +74,9 @@ func (m *Manager) Issue(userID uuid.UUID, role string) (AccessToken, error) {
 	})
 	value, err := token.SignedString(m.secret)
 	if err != nil {
-		return AccessToken{}, fmt.Errorf("sign access token: %w", err)
+		return "", fmt.Errorf("sign access token: %w", err)
 	}
-	return AccessToken{Value: value, ExpiresAt: expiresAt}, nil
+	return value, nil
 }
 
 func (m *Manager) Parse(raw string) (Principal, error) {

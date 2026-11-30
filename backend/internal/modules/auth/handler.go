@@ -126,7 +126,7 @@ func (h *Handler) ResendVerification(c fiber.Ctx) error {
 	if !ok {
 		return apperror.Unauthorized("Authentication is required")
 	}
-	if err := h.service.ResendVerification(c.Context(), principal.UserID.String()); err != nil {
+	if err := h.service.ResendVerification(c.Context(), principal.UserID); err != nil {
 		return err
 	}
 	return response.JSON(c, fiber.StatusAccepted, MessageResponse{
@@ -139,7 +139,7 @@ func (h *Handler) Me(c fiber.Ctx) error {
 	if !ok {
 		return apperror.Unauthorized("Authentication is required")
 	}
-	account, err := h.service.Me(c.Context(), principal.UserID.String())
+	account, err := h.service.Me(c.Context(), principal.UserID)
 	if err != nil {
 		return err
 	}

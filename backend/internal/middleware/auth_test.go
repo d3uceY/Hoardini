@@ -62,7 +62,7 @@ func TestAuthRequired(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Issue() error = %v", err)
 	}
-	if status := request(t, app, "/private", "Bearer "+token.Value); status != http.StatusOK {
+	if status := request(t, app, "/private", "Bearer "+token); status != http.StatusOK {
 		t.Fatalf("valid token status = %d", status)
 	}
 }
@@ -75,12 +75,12 @@ func TestRequireRole(t *testing.T) {
 	})
 
 	userToken, _ := manager.Issue(uuid.New(), authn.RoleUser)
-	if status := request(t, app, "/admin", "Bearer "+userToken.Value); status != http.StatusForbidden {
+	if status := request(t, app, "/admin", "Bearer "+userToken); status != http.StatusForbidden {
 		t.Fatalf("user status = %d", status)
 	}
 
 	adminToken, _ := manager.Issue(uuid.New(), authn.RoleAdmin)
-	if status := request(t, app, "/admin", "Bearer "+adminToken.Value); status != http.StatusNoContent {
+	if status := request(t, app, "/admin", "Bearer "+adminToken); status != http.StatusNoContent {
 		t.Fatalf("admin status = %d", status)
 	}
 }
