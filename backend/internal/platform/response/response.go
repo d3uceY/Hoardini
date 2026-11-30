@@ -20,10 +20,6 @@ func JSON(c fiber.Ctx, status int, data any) error {
 	return c.Status(status).JSON(Envelope{Success: true, Data: data})
 }
 
-func WithMeta(c fiber.Ctx, status int, data, meta any) error {
-	return c.Status(status).JSON(Envelope{Success: true, Data: data, Meta: meta})
-}
-
 func Error(c fiber.Ctx, status int, code, message string, fields map[string]string) error {
 	return c.Status(status).JSON(Envelope{
 		Success: false,

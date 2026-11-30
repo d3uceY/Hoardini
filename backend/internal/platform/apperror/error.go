@@ -13,14 +13,6 @@ import (
 	"github.com/d3uceY/Hoardini/backend/internal/platform/response"
 )
 
-var (
-	ErrNotFound     = errors.New("resource not found")
-	ErrConflict     = errors.New("resource already exists")
-	ErrUnauthorized = errors.New("unauthorized")
-	ErrForbidden    = errors.New("forbidden")
-	ErrInvalidInput = errors.New("invalid input")
-)
-
 // Error is an error that carries a safe public message and HTTP status.
 type Error struct {
 	Status  int

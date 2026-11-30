@@ -30,10 +30,6 @@ type Application struct {
 }
 
 func New(cfg config.Config, logger *slog.Logger) (_ *Application, err error) {
-	if err := cfg.Validate(); err != nil {
-		return nil, fmt.Errorf("validate config: %w", err)
-	}
-
 	startupCtx, cancel := context.WithTimeout(context.Background(), cfg.Database.ConnectTimeout)
 	defer cancel()
 

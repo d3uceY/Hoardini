@@ -35,7 +35,7 @@ func (h *Handler) List(c fiber.Ctx) error {
 	if err != nil {
 		return err
 	}
-	return response.WithMeta(c, fiber.StatusOK, users, meta)
+	return c.Status(fiber.StatusOK).JSON(response.Envelope{Success: true, Data: users, Meta: meta})
 }
 
 func (h *Handler) Get(c fiber.Ctx) error {
