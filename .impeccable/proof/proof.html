@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hoardini — design proof</title>
+<style>
+@font-face { font-family:'General Sans'; src:url('fonts/gs-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'General Sans'; src:url('fonts/gs-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'General Sans'; src:url('fonts/gs-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'General Sans'; src:url('fonts/gs-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+
+:root{
+  --plum-ink:#2A1830; --plum-deep:#170E1B; --hoard-plum:#573A7A;
+  --marigold:#E9A93C; --marigold-deep:#C9821B; --marigold-data:#B47115; --marigold-soft:#F8E4C0;
+  --bone:#F4F0E8; --bone-2:#EFE9DD; --paper:#FFFDF8; --linen:#E6DFD2;
+  --ink:#1C1420; --ink-muted:#5F5563; --ink-faint:#7C737B;
+  --jade:#16735A; --jade-soft:#DCF0E7; --ochre:#93570C; --ochre-soft:#F8E8CE;
+  --rust:#B23A2E; --rust-soft:#F8E0DB; --moss:#E3EADA; --plum-mist:#E9E1EE;
+  --rest:0 1px 2px rgba(28,20,32,.04), 0 8px 24px -12px rgba(28,20,32,.10);
+  --raise:0 2px 4px rgba(28,20,32,.05), 0 16px 32px -16px rgba(28,20,32,.16);
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --hatch:repeating-linear-gradient(135deg, rgba(28,20,32,.12) 0 1px, transparent 1px 6px);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bone); color:var(--ink);
+  font-family:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+}
+.app{display:grid; grid-template-columns:104px minmax(0,1fr); min-height:100vh}
+
+/* ---------- rail ---------- */
+.rail{
+  background:var(--plum-ink); color:var(--paper);
+  border-radius:0 36px 36px 0; box-shadow:12px 0 40px -24px rgba(28,20,32,.35);
+  display:flex; flex-direction:column; align-items:center;
+  padding:24px 0 24px; position:sticky; top:0; height:100vh;
+}
+.rail .mark{width:40px;height:40px;border-radius:12px;display:block;margin-bottom:36px}
+.rail nav{display:flex;flex-direction:column;gap:12px}
+.rail a{width:48px;height:48px;border-radius:999px;display:grid;place-items:center;color:var(--paper);opacity:.72;transition:background 120ms var(--ease),opacity 120ms var(--ease)}
+.rail a:hover{background:rgba(255,253,248,.08);opacity:1}
+.rail a.on{background:var(--paper);color:var(--plum-ink);opacity:1}
+.rail .spacer{flex:1}
+.fab{width:56px;height:56px;border-radius:999px;background:var(--marigold);color:var(--ink);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 6px 18px -8px rgba(233,169,60,.9)}
+.rail .out{width:48px;height:48px;border-radius:999px;display:grid;place-items:center;color:var(--paper);opacity:.5}
+
+/* ---------- content ---------- */
+.main{padding:0 32px 56px; max-width:1568px}
+.topbar{height:72px; display:flex; align-items:center; gap:16px; position:sticky; top:0; background:var(--bone); z-index:5}
+.search{display:flex;align-items:center;gap:10px;width:360px;max-width:42vw;height:44px;padding:0 20px;border-radius:999px;background:var(--paper);box-shadow:var(--rest);color:var(--ink-faint)}
+.search span{color:var(--ink-faint);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ico{width:40px;height:40px;border-radius:999px;background:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 .5px var(--linen), var(--rest)}
+.ico:hover{box-shadow:var(--raise)}
+.who{display:flex;align-items:center;gap:10px;margin-left:6px}
+.avatar{width:36px;height:36px;border-radius:999px;background:var(--plum-mist);color:var(--hoard-plum);display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.04em}
+.who b{display:block;font-size:13px;font-weight:500;line-height:1.25}
+.who i{display:block;font-size:11px;font-weight:500;font-style:normal;color:var(--ink-muted);line-height:1.25}
+
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:18px}
+h1{margin:0;font-size:clamp(36px,3.9vw,56px);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+.head-actions{display:flex;align-items:center;gap:10px;padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--marigold);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background 120ms var(--ease),transform 180ms var(--ease),box-shadow 180ms var(--ease)}
+.btn:hover{background:var(--marigold-deep);transform:translateY(-1px);box-shadow:var(--raise)}
+.btn.ghost{background:var(--paper);box-shadow:var(--rest)}
+.btn.ghost:hover{background:var(--bone-2)}
+.btn.ghost.round{padding:0;width:44px;justify-content:center}
+
+.filters{display:flex;align-items:center;gap:8px;margin:20px 0 32px}
+.tabs{display:flex;align-items:center;gap:8px}
+.tab{height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-muted);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background 120ms var(--ease),color 120ms var(--ease)}
+.tab:hover{background:var(--bone-2)}
+.tab.on{background:var(--ink);color:var(--paper);font-weight:600}
+.filters .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:var(--rest);font-size:13px;font-weight:500;color:var(--ink)}
+.chip.dim{color:var(--ink-muted);padding:0 14px}
+
+/* ---------- metrics ---------- */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--paper);border-radius:24px;padding:20px;min-height:148px;box-shadow:var(--rest);container-type:inline-size;display:flex;flex-direction:column}
+.tile .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.tile .glyph{width:36px;height:36px;border-radius:999px;background:var(--bone-2);display:grid;place-items:center}
+.tile .delta{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--jade-soft);color:var(--jade);font-size:11px;font-weight:600;letter-spacing:.08em}
+.tile .delta.down{background:var(--rust-soft);color:var(--rust)}
+.tile .label{font-size:13px;font-weight:500;color:var(--ink-muted);line-height:1.2;margin-bottom:12px}
+.tile .value{font-size:clamp(28px,2.2vw,34px);font-weight:700;line-height:1;letter-spacing:-.03em;margin:0}
+.tile .note{font-size:12px;color:var(--ink-muted);line-height:1.3;margin:8px 0 0}
+.tile.hero{background:var(--marigold)}
+.tile.hero .glyph{background:rgba(28,20,32,.10)}
+.tile.hero .delta{background:rgba(28,20,32,.12);color:var(--ink)}
+.tile.hero .label{color:var(--ink);opacity:.72}
+.tile.hero .value{font-size:clamp(34px,2.9vw,44px)}
+.tile.hero .note{color:var(--ink);opacity:.66}
+@container (max-width:220px){ .tile .value{font-size:28px} }
+
+/* ---------- panels ---------- */
+.row2{display:grid;grid-template-columns:4fr 8fr;gap:16px;margin-top:24px}
+.panel{border-radius:28px;padding:24px;min-height:380px;display:flex;flex-direction:column}
+.panel.plum{background:var(--plum-mist)}
+.panel.moss{background:var(--moss)}
+.panel .phead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.panel h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.panel .mini{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:rgba(255,253,248,.7);font-size:13px;font-weight:500;color:var(--ink)}
+.panel .plot{position:relative;flex:1;display:flex;align-items:flex-end;gap:12px}
+.bar{flex:1;background:var(--marigold-data);border-radius:999px;position:relative}
+.bar.proj{background:var(--hatch), var(--marigold-data)}
+.bar .cap{position:absolute;left:50%;top:-40px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.mchip{height:28px;padding:0 11px;border-radius:999px;background:rgba(255,253,248,.62);color:var(--ink-muted);font-size:11px;font-weight:600;letter-spacing:.08em;display:inline-flex;align-items:center}
+.mchip.on{background:var(--ink);color:var(--paper)}
+.pfoot{display:flex;gap:36px;margin-top:22px}
+.pfoot .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 6px}
+.pfoot .v{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:0}
+.line-plot{flex:1;display:flex;flex-direction:column}
+.line-plot svg{width:100%;height:172px;display:block;overflow:visible}
+
+/* ---------- bottom ---------- */
+.row3{display:grid;grid-template-columns:8fr 4fr;gap:16px;margin-top:24px}
+.card{background:var(--paper);border-radius:28px;padding:24px;box-shadow:var(--rest)}
+.card .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em}
+.seg{display:flex;gap:6px}
+.seg span{height:30px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink-muted);background:var(--bone-2)}
+.seg span.on{background:var(--ink);color:var(--paper)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:14px 14px 12px 0;border-bottom:1px solid var(--linen)}
+th.num,td.num{text-align:right;padding-right:20px}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--linen);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.prod{display:flex;align-items:center;gap:12px}
+.thumb{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--bone-2);flex:none}
+.prod b{display:block;font-size:14px;font-weight:500;line-height:1.3}
+.prod i{display:block;font-style:normal;font-size:12px;color:var(--ink-muted);line-height:1.3}
+td .muted{color:var(--ink-muted);font-size:13px}
+td .money{font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500}
+.ok{background:var(--jade-soft);color:var(--jade)}
+.wait{background:var(--ochre-soft);color:var(--ochre)}
+.stop{background:var(--rust-soft);color:var(--rust)}
+
+.media{background:var(--plum-mist);border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.media .art{flex:1;margin:18px 0;border-radius:24px;background:var(--hatch), var(--paper);display:grid;place-items:center;min-height:150px}
+.media h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.media .sku{font-family:ui-monospace,'SFMono-Regular',monospace;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--ink-muted);margin-top:4px}
+.media .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.media .subtle{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+
+@media (max-width:1279px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .row3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1023px){
+  .app{grid-template-columns:72px minmax(0,1fr)}
+  .rail{width:72px}
+  .main{padding:0 20px 40px}
+}
+@media (max-width:767px){
+  .app{grid-template-columns:minmax(0,1fr);padding-bottom:64px}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:64px;width:auto;flex-direction:row;justify-content:space-around;border-radius:0;padding:0 12px;box-shadow:0 -12px 40px -24px rgba(28,20,32,.35)}
+  .rail .mark,.rail .out{display:none}
+  .rail nav{flex-direction:row}
+  .rail .spacer{display:none}
+  .fab{width:48px;height:48px;margin:0}
+  .main{padding:0 16px 40px}
+  .search{width:auto;flex:1;max-width:none}
+  .who b,.who i{display:none}
+  .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .filters{flex-wrap:wrap}
+  .tabs{flex-wrap:wrap;row-gap:8px}
+  .filters .right{margin-left:0;width:100%;flex-wrap:wrap}
+  .top-actions .ico:nth-child(2),.top-actions .ico:nth-child(3){display:none}
+  .metrics{grid-template-columns:minmax(0,1fr)}
+  .panel{min-height:0}
+  .pfoot{flex-wrap:wrap;gap:24px}
+  th:nth-child(2),th:nth-child(6),td:nth-child(2),td:nth-child(6){display:none}
+  .card{padding:18px}
+  .media .art{min-height:110px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <img class="mark" src="hoardini-mark.svg" alt="Hoardini" />
+    <nav aria-label="Primary">
+      <a href="#" class="on" aria-current="page" title="Overview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+      </a>
+      <a href="#" title="Stock">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-2 12H6L4 8z"/><path d="M9 8l3-5 3 5"/></svg>
+      </a>
+      <a href="#" title="Movements">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 4v16"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg>
+      </a>
+      <a href="#" title="Orders">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+      </a>
+      <a href="#" title="Reports">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+      </a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="fab" title="New item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    </div>
+    <div class="out" title="Sign out">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Search stock, SKU, order</span>
+      </div>
+      <div class="top-actions">
+        <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 20a2 2 0 004 0"/></svg></div>
+        <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg></div>
+        <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></div>
+        <div class="who">
+          <div class="avatar">EM</div>
+          <div><b>Elena Marsh</b><i>Stockroom lead</i></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5563" stroke-width="1.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="head">
+      <h1>Stock overview</h1>
+      <div class="head-actions">
+        <button class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          Export data
+        </button>
+        <button class="btn ghost round" aria-label="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H10a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V10a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="tabs" role="tablist">
+        <button class="tab on" role="tab" aria-selected="true">Summary</button>
+        <button class="tab" role="tab">Insight</button>
+        <button class="tab" role="tab">Stock</button>
+        <button class="tab" role="tab">Movements</button>
+        <button class="tab" role="tab">Targets</button>
+      </div>
+      <div class="right">
+        <span class="chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg>
+          01–30 Nov 2026
+        </span>
+        <span class="chip dim">All categories
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+        <span class="ico" aria-label="More filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <section class="metrics">
+      <article class="tile hero">
+        <div class="row">
+          <span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1420" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg></span>
+          <span class="delta">+8.4%</span>
+        </div>
+        <p class="label">Stock value</p>
+        <p class="value">$128,940</p>
+        <p class="note">vs last month</p>
+      </article>
+
+      <article class="tile">
+        <div class="row">
+          <span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1420" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3"/><path d="M4 12h16"/></svg></span>
+          <span class="delta">+3.2%</span>
+        </div>
+        <p class="label">Units in stock</p>
+        <p class="value">18,420</p>
+        <p class="note">vs last month</p>
+      </article>
+
+      <article class="tile">
+        <div class="row">
+          <span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1420" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
+          <span class="delta">+1.8%</span>
+        </div>
+        <p class="label">Orders this month</p>
+        <p class="value">426</p>
+        <p class="note">vs last month</p>
+      </article>
+
+      <article class="tile">
+        <div class="row">
+          <span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1420" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4"/><path d="M12 16.5v.5"/></svg></span>
+          <span class="delta down">-4.1%</span>
+        </div>
+        <p class="label">Below reorder point</p>
+        <p class="value">27</p>
+        <p class="note">vs last month</p>
+      </article>
+    </section>
+
+    <section class="row2">
+      <article class="panel plum">
+        <div class="phead">
+          <h2>Stock value</h2>
+          <span class="mini">This year
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5563" stroke-width="1.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="plot">
+          <div class="bar" style="height:42%"></div>
+          <div class="bar" style="height:28%"></div>
+          <div class="bar" style="height:54%"></div>
+          <div class="bar" style="height:74%"><span class="cap">$70,650</span></div>
+          <div class="bar" style="height:46%"></div>
+          <div class="bar" style="height:78%"></div>
+          <div class="bar proj" style="height:88%"></div>
+        </div>
+        <div class="chips">
+          <span class="mchip">JAN</span><span class="mchip">FEB</span><span class="mchip">MAR</span><span class="mchip on">APR</span><span class="mchip">MAY</span><span class="mchip">JUN</span><span class="mchip">JUL</span>
+        </div>
+        <div class="pfoot">
+          <div><p class="k">Average month</p><p class="v">$86,634</p></div>
+        </div>
+      </article>
+
+      <article class="panel moss">
+        <div class="phead">
+          <h2>Units moved this year</h2>
+          <span class="mini">Show more
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5563" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </span>
+        </div>
+        <div class="line-plot">
+          <svg viewBox="0 0 800 172" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="hatch" width="6" height="6" patternTransform="rotate(135)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#1C1420" stroke-opacity="0.12" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <path d="M0,120 C40,96 70,138 110,126 C150,114 180,84 220,96 C260,108 290,126 330,116 C370,106 400,72 440,78 C480,84 510,128 550,118 C590,108 620,76 660,86 C700,96 740,140 800,120 L800,172 L0,172 Z" fill="url(#hatch)"/>
+            <path d="M0,120 C40,96 70,138 110,126 C150,114 180,84 220,96 C260,108 290,126 330,116 C370,106 400,72 440,78 C480,84 510,128 550,118 C590,108 620,76 660,86 C700,96 740,140 800,120" fill="none" stroke="#B47115" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0,138 C40,120 80,150 120,142 C160,134 200,108 240,116 C280,124 320,140 360,132 C400,124 440,96 480,100 C520,104 560,142 600,134 C640,126 680,104 720,110 C760,116 780,124 800,114" fill="none" stroke="#1C1420" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <circle cx="440" cy="78" r="5" fill="#FFFDF8" stroke="#1C1420" stroke-width="2"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;margin-top:8px">
+            <span class="mchip">JAN</span><span class="mchip">MAR</span><span class="mchip on">APR</span><span class="mchip">JUN</span><span class="mchip">AUG</span><span class="mchip">OCT</span><span class="mchip">DEC</span>
+          </div>
+        </div>
+        <div class="pfoot">
+          <div><p class="k">Units out</p><p class="v">4,182</p></div>
+          <div><p class="k">Units in</p><p class="v">3,904</p></div>
+          <div><p class="k">Avg. cover</p><p class="v">24 days</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="row3">
+      <article class="card">
+        <div class="phead">
+          <h2>Recent movements</h2>
+          <div class="seg"><span>DAY</span><span>WEEK</span><span class="on">MONTH</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:27%">Product</th>
+              <th style="width:14%">Movement</th>
+              <th style="width:14%">Date</th>
+              <th class="num" style="width:13%">Value</th>
+              <th style="width:15%">Status</th>
+              <th style="width:15%">Handled by</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="prod"><span class="thumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#573A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-2 12H6L4 8z"/><path d="M9 8l3-5 3 5"/></svg></span><div><b>Fleece pullover</b><i>SKU 4021 · 3 sizes</i></div></div></td>
+              <td class="muted">Inbound</td>
+              <td class="muted">14 Nov 2026</td>
+              <td class="num money">$1,460</td>
+              <td><span class="pill ok">Delivered</span></td>
+              <td class="muted">R. Edwards</td>
+            </tr>
+            <tr>
+              <td><div class="prod"><span class="thumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#573A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8"/><path d="M8 14h5"/></svg></span><div><b>Packing tape, 50m</b><i>SKU 1180 · single</i></div></div></td>
+              <td class="muted">Outbound</td>
+              <td class="muted">14 Nov 2026</td>
+              <td class="num money">$182</td>
+              <td><span class="pill wait">Pending</span></td>
+              <td class="muted">J. Wilson</td>
+            </tr>
+            <tr>
+              <td><div class="prod"><span class="thumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#573A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14"/><path d="M5 12h14"/><path d="M5 18h9"/></svg></span><div><b>Repelable runner</b><i>SKU 3390 · 2 sizes</i></div></div></td>
+              <td class="muted">Adjustment</td>
+              <td class="muted">13 Nov 2026</td>
+              <td class="num money">$92</td>
+              <td><span class="pill stop">Cancelled</span></td>
+              <td class="muted">C. Williamson</td>
+            </tr>
+            <tr>
+              <td><div class="prod"><span class="thumb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#573A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span><div><b>Sportswear phoenix</b><i>SKU 2204 · 5 sizes</i></div></div></td>
+              <td class="muted">Inbound</td>
+              <td class="muted">12 Nov 2026</td>
+              <td class="num money">$2,460</td>
+              <td><span class="pill ok">Delivered</span></td>
+              <td class="muted">C. Henry</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="media">
+        <div>
+          <p class="subtle" style="margin:0 0 6px">Highest moving</p>
+          <h3>Sportswear phoenix</h3>
+          <p class="sku">SKU 2204</p>
+        </div>
+        <div class="art">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#573A7A" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-2 12H6L4 8z"/><path d="M9 8l3-5 3 5"/></svg>
+        </div>
+        <div class="foot">
+          <div><p class="subtle" style="margin:0 0 4px">On hand</p><p class="value" style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.03em">128</p></div>
+          <span class="pill ok">+32% today</span>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

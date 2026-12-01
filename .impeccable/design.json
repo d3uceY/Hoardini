@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T21:20:39.429Z",
+  "title": "Design System: Hoardini",
+  "extensions": {
+    "colorMeta": {
+      "plum-ink": {
+        "role": "plural-dark",
+        "displayName": "Plum Ink",
+        "canonical": "#2A1830",
+        "tonalRamp": [
+          "#2c1b32",
+          "#462b50",
+          "#623870",
+          "#7d478f",
+          "#995cad",
+          "#b081c0",
+          "#ccadd6",
+          "#e4d9e8",
+          "#f4eff5"
+        ]
+      },
+      "plum-deep": {
+        "role": "plural-dark",
+        "displayName": "Plum Deep",
+        "canonical": "#170E1B",
+        "tonalRamp": [
+          "#2a1b31",
+          "#442c4f",
+          "#5e396f",
+          "#78498d",
+          "#945eab",
+          "#ac83bf",
+          "#c9aed5",
+          "#e3d9e8",
+          "#f3eff5"
+        ]
+      },
+      "hoard-plum": {
+        "role": "primary",
+        "displayName": "Hoard Plum",
+        "canonical": "#573A7A",
+        "tonalRamp": [
+          "#251a32",
+          "#3b2a51",
+          "#513672",
+          "#684591",
+          "#8159b0",
+          "#9e7fc2",
+          "#c0acd8",
+          "#e0d8e9",
+          "#f2eff6"
+        ]
+      },
+      "marigold": {
+        "role": "primary",
+        "displayName": "Marigold",
+        "canonical": "#E9A93C",
+        "tonalRamp": [
+          "#422d0b",
+          "#694911",
+          "#976611",
+          "#c08116",
+          "#e69e23",
+          "#ecb455",
+          "#f3ce91",
+          "#f3e5ce",
+          "#faf4eb"
+        ]
+      },
+      "marigold-deep": {
+        "role": "primary",
+        "displayName": "Marigold Deep",
+        "canonical": "#C9821B",
+        "tonalRamp": [
+          "#412b0c",
+          "#674513",
+          "#946014",
+          "#bd7a19",
+          "#e29627",
+          "#e9ae59",
+          "#f1ca93",
+          "#f2e4cf",
+          "#faf4eb"
+        ]
+      },
+      "marigold-soft": {
+        "role": "neutral",
+        "displayName": "Marigold Soft",
+        "canonical": "#F8E4C0",
+        "tonalRamp": [
+          "#422e0b",
+          "#694a11",
+          "#976711",
+          "#c18415",
+          "#e7a123",
+          "#ecb655",
+          "#f3d091",
+          "#f3e6ce",
+          "#faf4eb"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#F4F0E8",
+        "tonalRamp": [
+          "#322a1a",
+          "#51442a",
+          "#725e36",
+          "#917845",
+          "#b09359",
+          "#c2ac7f",
+          "#d7c9ac",
+          "#e9e3d8",
+          "#f6f3ef"
+        ]
+      },
+      "bone-2": {
+        "role": "neutral",
+        "displayName": "Bone 2",
+        "canonical": "#EFE9DD",
+        "tonalRamp": [
+          "#332a1a",
+          "#514429",
+          "#725e36",
+          "#927845",
+          "#b19359",
+          "#c3ac7f",
+          "#d8c9ac",
+          "#e9e3d8",
+          "#f6f3ef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFDF8",
+        "tonalRamp": [
+          "#493504",
+          "#745506",
+          "#a87800",
+          "#d69900",
+          "#ffb90a",
+          "#ffc942",
+          "#ffdc85",
+          "#f7eac9",
+          "#fcf6e9"
+        ]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linen",
+        "canonical": "#E6DFD2",
+        "tonalRamp": [
+          "#30291c",
+          "#4d422d",
+          "#6c5b3c",
+          "#8a744d",
+          "#a88f62",
+          "#bca986",
+          "#d3c7b0",
+          "#e7e2da",
+          "#f5f3f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1C1420",
+        "tonalRamp": [
+          "#291e2e",
+          "#41304a",
+          "#5b4168",
+          "#735284",
+          "#8e68a1",
+          "#a88bb6",
+          "#c7b4d0",
+          "#e2dbe6",
+          "#f3f0f4"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#5F5563",
+        "tonalRamp": [
+          "#272429",
+          "#3f3941",
+          "#574e5b",
+          "#6f6373",
+          "#897b8e",
+          "#a499a8",
+          "#c4bdc6",
+          "#e1dfe2",
+          "#f3f2f3"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#7C737B",
+        "tonalRamp": [
+          "#282527",
+          "#3f3b3f",
+          "#575157",
+          "#6f676e",
+          "#898088",
+          "#a49da3",
+          "#c4bfc4",
+          "#e1e0e1",
+          "#f3f2f3"
+        ]
+      },
+      "jade": {
+        "role": "secondary",
+        "displayName": "Jade",
+        "canonical": "#16735A",
+        "tonalRamp": [
+          "#0f3e31",
+          "#18634e",
+          "#1b8d6f",
+          "#22b48d",
+          "#32d8ab",
+          "#61e1be",
+          "#98ebd5",
+          "#d1f0e8",
+          "#ecf9f5"
+        ]
+      },
+      "jade-soft": {
+        "role": "secondary",
+        "displayName": "Jade Tint",
+        "canonical": "#DCF0E7",
+        "tonalRamp": [
+          "#183428",
+          "#27533f",
+          "#327658",
+          "#40966f",
+          "#54b689",
+          "#7bc6a4",
+          "#a9dac4",
+          "#d7eae1",
+          "#eef6f3"
+        ]
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "canonical": "#93570C",
+        "tonalRamp": [
+          "#432909",
+          "#6c420e",
+          "#9c5c0d",
+          "#c67510",
+          "#ed901d",
+          "#f1aa51",
+          "#f6c88e",
+          "#f4e3cd",
+          "#faf3ea"
+        ]
+      },
+      "ochre-soft": {
+        "role": "secondary",
+        "displayName": "Ochre Tint",
+        "canonical": "#F8E8CE",
+        "tonalRamp": [
+          "#402c0c",
+          "#674714",
+          "#936315",
+          "#bb7e1b",
+          "#e09a29",
+          "#e7b15a",
+          "#f0cd94",
+          "#f2e4cf",
+          "#f9f4eb"
+        ]
+      },
+      "rust": {
+        "role": "secondary",
+        "displayName": "Rust",
+        "canonical": "#B23A2E",
+        "tonalRamp": [
+          "#3b1612",
+          "#5e231d",
+          "#862c23",
+          "#aa372c",
+          "#cd4a3c",
+          "#d87369",
+          "#e6a49e",
+          "#eed5d3",
+          "#f8eeed"
+        ]
+      },
+      "rust-soft": {
+        "role": "secondary",
+        "displayName": "Rust Tint",
+        "canonical": "#F8E0DB",
+        "tonalRamp": [
+          "#3d170f",
+          "#622518",
+          "#8d2f1b",
+          "#b33c23",
+          "#d74f32",
+          "#e07761",
+          "#eba799",
+          "#f0d6d1",
+          "#f9eeec"
+        ]
+      },
+      "moss-mist": {
+        "role": "neutral",
+        "displayName": "Moss Mist",
+        "canonical": "#E3EADA",
+        "tonalRamp": [
+          "#27301d",
+          "#3f4c2e",
+          "#576b3d",
+          "#6f894e",
+          "#89a663",
+          "#a4bb87",
+          "#c4d3b1",
+          "#e1e7da",
+          "#f3f5f0"
+        ]
+      },
+      "plum-mist": {
+        "role": "neutral",
+        "displayName": "Plum Mist",
+        "canonical": "#E9E1EE",
+        "tonalRamp": [
+          "#281d30",
+          "#412e4c",
+          "#5a3d6b",
+          "#724d89",
+          "#8c63a6",
+          "#a787bb",
+          "#c6b1d3",
+          "#e2dae7",
+          "#f3f0f5"
+        ]
+      },
+      "marigold-data": {
+        "role": "primary",
+        "displayName": "Marigold Data",
+        "canonical": "#B47115",
+        "tonalRamp": [
+          "#412b0b",
+          "#694412",
+          "#975f12",
+          "#c07816",
+          "#e59424",
+          "#ebac56",
+          "#f2c991",
+          "#f3e3ce",
+          "#faf3eb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title, once per screen, top-left."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section band inside a long page; unused on the overview."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Metric numbers in tiles and panel footers."
+      },
+      "stat-hero": {
+        "displayName": "Stat Hero",
+        "purpose": "The one number inside the filled tile."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sentences, product names, table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metric names, tabs, buttons."
+      },
+      "micro": {
+        "displayName": "Micro / Stencil",
+        "purpose": "Column headers, axis ticks, delta and status chips."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "SKU strings, order numbers, barcode values only."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Dense data rows and list cells."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting-card",
+        "value": "0 1px 2px rgba(28,20,32,0.04), 0 8px 24px -12px rgba(28,20,32,0.10)",
+        "purpose": "Every card and tile at rest."
+      },
+      {
+        "name": "raised",
+        "value": "0 2px 4px rgba(28,20,32,0.05), 0 16px 32px -16px rgba(28,20,32,0.16)",
+        "purpose": "Hover, drag, and floating elements."
+      },
+      {
+        "name": "rail-cast",
+        "value": "12px 0 40px -24px rgba(28,20,32,0.35)",
+        "purpose": "The rail's directional shadow onto the canvas."
+      },
+      {
+        "name": "sheet",
+        "value": "0 24px 64px -24px rgba(28,20,32,0.28)",
+        "purpose": "Modals and drawers over the scrim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-color",
+        "value": "120ms",
+        "purpose": "Background, border, and text colour changes."
+      },
+      {
+        "name": "dur-lift",
+        "value": "180ms",
+        "purpose": "Shadow and 1px lift on hover."
+      },
+      {
+        "name": "dur-chart",
+        "value": "420ms",
+        "purpose": "Single clip-path reveal when a chart mounts."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0.7, 0.3, 1)",
+        "purpose": "All motion in the system."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "768px"
+      },
+      {
+        "name": "md",
+        "value": "1024px"
+      },
+      {
+        "name": "lg",
+        "value": "1280px"
+      },
+      {
+        "name": "xl",
+        "value": "1440px"
+      },
+      {
+        "name": "2xl",
+        "value": "1568px"
+      }
+    ],
+    "patterns": {
+      "hatch": "repeating-linear-gradient(135deg, rgba(28,20,32,0.12) 0 1px, transparent 1px 6px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Marigold pill for the single most useful action on a screen; ink label, never white.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"M7 10l5 5 5-5\"/><path d=\"M4 19h16\"/></svg>Export data</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #E9A93C; color: #1C1420; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; cursor: pointer; transition: background 120ms cubic-bezier(0.2,0.7,0.3,1), transform 180ms cubic-bezier(0.2,0.7,0.3,1), box-shadow 180ms cubic-bezier(0.2,0.7,0.3,1); }\n.ds-btn-primary:hover { background: #C9821B; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(28,20,32,0.05), 0 16px 32px -16px rgba(28,20,32,0.16); }\n.ds-btn-primary:active { transform: translateY(0); }\n.ds-btn-primary:focus-visible { outline: 2px solid #1C1420; outline-offset: 2px; }\n.ds-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper pill for the alternate action beside a primary one.",
+      "html": "<button class=\"ds-btn-secondary\">View report</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFFDF8; color: #1C1420; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgba(28,20,32,0.04), 0 8px 24px -12px rgba(28,20,32,0.10); transition: background 120ms cubic-bezier(0.2,0.7,0.3,1); }\n.ds-btn-secondary:hover { background: #EFE9DD; }\n.ds-btn-secondary:focus-visible { outline: 2px solid #1C1420; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pill Tab",
+      "kind": "chip",
+      "refersTo": "pill-tab",
+      "description": "Segmented navigation under the page title; selected is ink, never marigold.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Insight</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Summary</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Movements</button></div>",
+      "css": ".ds-tabs { display: flex; align-items: center; gap: 8px; }\n.ds-tab { height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #5F5563; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 120ms cubic-bezier(0.2,0.7,0.3,1), color 120ms cubic-bezier(0.2,0.7,0.3,1); }\n.ds-tab:hover { background: #EFE9DD; }\n.ds-tab[aria-selected=\"true\"] { background: #1C1420; color: #FFFDF8; font-weight: 600; }\n.ds-tab:focus-visible { outline: 2px solid #1C1420; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "The top bar's only field: a paper pill with no visible border until focus.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"Search stock, SKU, order\" /></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 10px; width: 360px; max-width: 100%; height: 44px; padding: 0 20px; border-radius: 999px; background: #FFFDF8; color: #8B828A; box-shadow: 0 1px 2px rgba(28,20,32,0.04), 0 8px 24px -12px rgba(28,20,32,0.10); }\n.ds-search:focus-within { outline: 2px solid #1C1420; outline-offset: 2px; }\n.ds-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: #1C1420; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 400; letter-spacing: -0.005em; outline: none; }\n.ds-search input::placeholder { color: #8B828A; }"
+    },
+    {
+      "name": "Metric Tile",
+      "kind": "card",
+      "refersTo": "stat-tile",
+      "description": "The atom of the overview screen: icon chip, delta, label, number, footnote.",
+      "html": "<article class=\"ds-tile\"><header><span class=\"ds-chip\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16v13H4z\"/><path d=\"M9 7V4h6v3\"/><path d=\"M4 12h16\"/></svg></span><span class=\"ds-delta\">+3.2%</span></header><p class=\"ds-tile-label\">Units in stock</p><p class=\"ds-tile-value\">18,420</p><p class=\"ds-tile-note\">vs last month</p></article>",
+      "css": ".ds-tile { width: 260px; min-height: 148px; padding: 20px; border-radius: 24px; background: #FFFDF8; color: #1C1420; box-shadow: 0 1px 2px rgba(28,20,32,0.04), 0 8px 24px -12px rgba(28,20,32,0.10); font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; }\n.ds-tile header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }\n.ds-chip { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: #EFE9DD; color: #1C1420; }\n.ds-delta { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #DCF0E7; color: #16735A; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }\n.ds-tile-label { margin: 0 0 12px; color: #5F5563; font-size: 13px; font-weight: 500; line-height: 1.2; }\n.ds-tile-value { margin: 0 0 8px; font-size: clamp(28px, 2.4vw, 34px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }\n.ds-tile-note { margin: 0; color: #5F5563; font-size: 12px; line-height: 1.3; }"
+    },
+    {
+      "name": "Filled Metric Tile",
+      "kind": "card",
+      "refersTo": "stat-tile-hero",
+      "description": "The one marigold block per screen, holding the most important number.",
+      "html": "<article class=\"ds-tile-hero\"><header><span class=\"ds-chip-hero\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19V9\"/><path d=\"M10 19V5\"/><path d=\"M16 19v-7\"/><path d=\"M22 19H2\"/></svg></span><span class=\"ds-delta-hero\">+8.1%</span></header><p class=\"ds-tile-hero-label\">Stock value</p><p class=\"ds-tile-hero-value\">$128,940</p><p class=\"ds-tile-hero-note\">vs last month</p></article>",
+      "css": ".ds-tile-hero { width: 260px; min-height: 148px; padding: 20px; border-radius: 24px; background: #E9A93C; color: #1C1420; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; }\n.ds-tile-hero header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }\n.ds-chip-hero { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: rgba(28,20,32,0.10); }\n.ds-delta-hero { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(28,20,32,0.12); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }\n.ds-tile-hero-label { margin: 0 0 12px; font-size: 13px; font-weight: 500; line-height: 1.2; opacity: 0.75; }\n.ds-tile-hero-value { margin: 0 0 8px; font-size: clamp(36px, 3vw, 44px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }\n.ds-tile-hero-note { margin: 0; font-size: 12px; line-height: 1.3; opacity: 0.7; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill-delivered",
+      "description": "Tint fill plus deep text, the only place a table row carries colour.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-status-delivered\">Delivered</span><span class=\"ds-status-pending\">Pending</span><span class=\"ds-status-cancelled\">Cancelled</span></div>",
+      "css": ".ds-status { display: flex; align-items: center; gap: 8px; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; }\n.ds-status span { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1.2; }\n.ds-status-delivered { background: #DCF0E7; color: #16735A; }\n.ds-status-pending { background: #F8E8CE; color: #B26B12; }\n.ds-status-cancelled { background: #F8E0DB; color: #B23A2E; }"
+    },
+    {
+      "name": "Rail Item",
+      "kind": "nav",
+      "refersTo": "rail-item-active",
+      "description": "48px circular target in the plum column; active is paper, never marigold.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Primary\"><a class=\"ds-rail-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></a><a class=\"ds-rail-item ds-rail-active\" href=\"#\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h16l-2 12H6L4 8z\"/><path d=\"M9 8l3-5 3 5\"/></svg></a><a class=\"ds-rail-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16\"/><path d=\"M4 12h16\"/><path d=\"M4 18h10\"/></svg></a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 104px; padding: 24px 0; border-radius: 0 36px 36px 0; background: #2A1830; }\n.ds-rail-item { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; color: #FFFDF8; text-decoration: none; transition: background 120ms cubic-bezier(0.2,0.7,0.3,1), color 120ms cubic-bezier(0.2,0.7,0.3,1); }\n.ds-rail-item:hover { background: rgba(255,253,248,0.08); }\n.ds-rail-item:focus-visible { outline: 2px solid #FFFDF8; outline-offset: 2px; }\n.ds-rail-active { background: #FFFDF8; color: #2A1830; }"
+    },
+    {
+      "name": "Data Panel",
+      "kind": "card",
+      "refersTo": "panel-moss",
+      "description": "Tinted chart well: title row, transparent plot, metric footer.",
+      "html": "<section class=\"ds-panel\"><header><h2>Stock value by month</h2><button class=\"ds-panel-more\" type=\"button\">Show more</button></header><div class=\"ds-panel-plot\"><span class=\"ds-bar\" style=\"--h:46%\"></span><span class=\"ds-bar\" style=\"--h:62%\"></span><span class=\"ds-bar ds-bar-hatch\" style=\"--h:78%\"></span><span class=\"ds-bar\" style=\"--h:58%\"></span><span class=\"ds-bar\" style=\"--h:84%\"></span></div><footer><div><p class=\"ds-foot-label\">Average month</p><p class=\"ds-foot-value\">$86.6k</p></div><div><p class=\"ds-foot-label\">Vs last year</p><p class=\"ds-foot-value\">+12%</p></div></footer></section>",
+      "css": ".ds-panel { width: 420px; padding: 24px; border-radius: 28px; background: #E3EADA; color: #1C1420; font-family: 'General Sans', 'General Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif; }\n.ds-panel header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }\n.ds-panel h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }\n.ds-panel-more { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255,253,248,0.75); color: #1C1420; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }\n.ds-panel-more:hover { background: #FFFDF8; }\n.ds-panel-plot { display: flex; align-items: flex-end; gap: 14px; height: 160px; }\n.ds-bar { flex: 1; height: var(--h); border-radius: 999px; background: #E9A93C; }\n.ds-bar-hatch { background: repeating-linear-gradient(135deg, rgba(28,20,32,0.12) 0 1px, transparent 1px 6px), #E9A93C; }\n.ds-panel footer { display: flex; gap: 40px; margin-top: 24px; }\n.ds-foot-label { margin: 0 0 6px; color: #5F5563; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }\n.ds-foot-value { margin: 0; font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked Crate",
+    "overview": "A crate stencilled with marigold marks, resting on a plum-painted rack, sitting on kraft paper. The marigold is paint, not light: it fills a block and stops. The plum is structure: one tall column at the left edge of every screen. The kraft is the surface you read on, warm and matte. The stencil is the type: tight, confident, and spaced out only where it has to survive a mask.",
+    "keyCharacteristics": [
+      "One dark column (the rail), one painted block (the signal), everything else kraft and paper.",
+      "Tight neo-grotesque display at -0.035em, stencilled 11px caps for metadata.",
+      "Borderless cards separated by tone and a wide, low-contrast shadow.",
+      "Diagonal hatching as the only texture in the system.",
+      "Circular controls, pill tabs, 24-28px card corners, nothing in between."
+    ],
+    "rules": [
+      {
+        "name": "The 10/8 Rule",
+        "body": "No screen exceeds 12% structural dark or 8% signal. If a redesign needs more of either, it needs a new component, not a bigger dose.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Painted Tile Rule",
+        "body": "A screen shows exactly one marigold-filled block, and it carries the screen's single most important number.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Is The Selection Rule",
+        "body": "Selected, active, and current states are ink, never marigold. Marigold means data and action; ink means you are here.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paint Rule",
+        "body": "A tint is a field, not a garnish. Tints fill whole panels, tiles, and pills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Optical Tracking Rule",
+        "body": "Tracking tightens as size grows and opens only for caps: -0.035em at display, -0.03em at stat, -0.015em at title, 0 at label, +0.08em at 11px caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stencil Rule",
+        "body": "Metadata is 11px, 600, uppercase, +0.08em. Content is never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numeral Rule",
+        "body": "Numbers wear 700; tabular figures in tables and axes, proportional in display metrics. Never letter-space a numeral.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "A surface at rest is flat-toned. Shadow appears as a response to state, or to lift a transient layer.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Glass Rule",
+        "body": "No backdrop blur, no translucency on content surfaces, no glowing edges. The only transparency is a scrim.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Tints Rule",
+        "body": "Marigold is a surface; Marigold Data is a mark. A block larger than 80px uses the paint, a bar or line or dot uses the data tint, and the two are never swapped.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep one left edge and one right edge per screen.",
+      "Do give every screen exactly one marigold block holding the most important number.",
+      "Do separate surfaces with fill and a resting shadow, then confirm the card still reads without it.",
+      "Do set metadata in 11px stencil caps and content in sentence case.",
+      "Do use the hatch for anything projected, forecast, or unavailable.",
+      "Do keep the rail the only dark field on a content page.",
+      "Do use tabular numerals in tables, axes, and any figure that updates in place."
+    ],
+    "donts": [
+      "Don't put marigold text on bone or paper; marigold is a fill, never a text colour.",
+      "Don't fill two tiles, or add an accent border to a second card to compensate.",
+      "Don't use pure white (#FFFFFF) anywhere.",
+      "Don't add borders to cards, or a ring to a panel, to define its edge.",
+      "Don't blur, glass, glow, or gradient a surface.",
+      "Don't round a card below 24px or square a control above 12px.",
+      "Don't put a second typeface anywhere except monospace SKU strings.",
+      "Don't colour a whole table row to signal a status.",
+      "Don't centre the page title, the metrics, or the table; only the pill navigation is centred.",
+      "Don't animate more than opacity and a 1px lift."
+    ]
+  }
+}
