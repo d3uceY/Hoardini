@@ -1,4 +1,8 @@
+<img src="assets/hoardini-mark.svg" alt="Hoardini" width="96" />
+
 # Hoardini
+
+Hoardini is a stock management system.
 
 Hoardini is organized as a modular monolith with an independently deployable Go API.
 The backend foundation is in [`backend/`](backend/README.md).
