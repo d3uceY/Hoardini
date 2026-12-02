@@ -1,4 +1,8 @@
-<img src="assets/hoardini-mark.svg" alt="Hoardini" width="96" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hoardini-mark-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hoardini-mark.svg">
+  <img src="assets/hoardini-mark.svg" alt="Hoardini" width="96">
+</picture>
 
 # Hoardini
 
