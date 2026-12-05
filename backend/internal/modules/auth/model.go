@@ -19,6 +19,7 @@ type Account struct {
 	Email           string
 	PasswordHash    string
 	Role            string
+	SiteID          uuid.UUID
 	EmailVerifiedAt *time.Time
 	CreatedAt       time.Time
 	UpdatedAt       time.Time
@@ -33,4 +34,5 @@ type CreateAccountParams struct {
 	Email        string
 	PasswordHash string
 	Role         string
+	SiteID       uuid.UUID
 }

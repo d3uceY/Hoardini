@@ -78,11 +78,12 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (AuthRespon
 		return AuthResponse{}, err
 	}
 
-	account, err := s.repo.CreateAccount(ctx, CreateAccountParams{
+	// The account that creates the organization owns it.
+	account, err := s.repo.CreateAccountWithOrganization(ctx, defaultTenantName(name, "'s organization"), defaultTenantName(name, "'s site"), CreateAccountParams{
 		Name:         name,
 		Email:        normalizeEmail(req.Email),
 		PasswordHash: hash,
-		Role:         authn.RoleUser,
+		Role:         authn.RoleOwner,
 	})
 	if errors.Is(err, ErrDuplicateEmail) {
 		return AuthResponse{}, apperror.Conflict("An account with that email already exists")
@@ -288,4 +289,16 @@ func (s *Service) sendPasswordReset(ctx context.Context, account Account) error 
 
 func normalizeEmail(email string) string {
 	return strings.ToLower(strings.TrimSpace(email))
+}
+
+// defaultTenantName names the organization and site created for a self-serve
+// signup. Both columns are VARCHAR(100), so the owner's name is trimmed to leave
+// room for the suffix.
+func defaultTenantName(owner, suffix string) string {
+	const tenantNameMax = 100
+	runes := []rune(owner)
+	if limit := tenantNameMax - utf8.RuneCountInString(suffix); len(runes) > limit {
+		runes = runes[:limit]
+	}
+	return string(runes) + suffix
 }

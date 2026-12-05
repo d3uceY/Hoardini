@@ -470,7 +470,12 @@ components:
           format: email
         role:
           type: string
-          enum: [user, admin]
+          enum: [owner, admin, manager, staff, viewer]
+          description: Role from the global roles catalog.
+        siteId:
+          type: string
+          format: uuid
+          description: The site this user belongs to. All tenant data is scoped to it.
         emailVerified:
           type: boolean
         createdAt:

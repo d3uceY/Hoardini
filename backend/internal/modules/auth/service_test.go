@@ -57,12 +57,18 @@ func (r *fakeRepository) CreateAccount(_ context.Context, params CreateAccountPa
 		Email:        email,
 		PasswordHash: params.PasswordHash,
 		Role:         params.Role,
+		SiteID:       params.SiteID,
 		CreatedAt:    now,
 		UpdatedAt:    now,
 	}
 	r.accounts[account.ID] = account
 	r.emails[email] = account.ID
 	return account, nil
+}
+
+func (r *fakeRepository) CreateAccountWithOrganization(ctx context.Context, _, _ string, params CreateAccountParams) (Account, error) {
+	params.SiteID = uuid.New()
+	return r.CreateAccount(ctx, params)
 }
 
 func (r *fakeRepository) GetAccountByID(_ context.Context, id uuid.UUID) (Account, error) {

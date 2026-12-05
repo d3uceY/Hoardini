@@ -47,6 +47,7 @@ type AccountResponse struct {
 	Name          string    `json:"name"`
 	Email         string    `json:"email"`
 	Role          string    `json:"role"`
+	SiteID        string    `json:"siteId"`
 	EmailVerified bool      `json:"emailVerified"`
 	CreatedAt     time.Time `json:"createdAt"`
 	UpdatedAt     time.Time `json:"updatedAt"`
@@ -67,6 +68,7 @@ func NewAccountResponse(account Account) AccountResponse {
 		Name:          account.Name,
 		Email:         account.Email,
 		Role:          account.Role,
+		SiteID:        account.SiteID.String(),
 		EmailVerified: account.EmailVerified(),
 		CreatedAt:     account.CreatedAt,
 		UpdatedAt:     account.UpdatedAt,

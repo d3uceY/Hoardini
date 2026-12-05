@@ -16,6 +16,7 @@ import (
 
 type Repository interface {
 	CreateAccount(ctx context.Context, params CreateAccountParams) (Account, error)
+	CreateAccountWithOrganization(ctx context.Context, organizationName, siteName string, params CreateAccountParams) (Account, error)
 	GetAccountByID(ctx context.Context, id uuid.UUID) (Account, error)
 	GetAccountByEmail(ctx context.Context, email string) (Account, error)
 	MarkEmailVerified(ctx context.Context, id uuid.UUID) error
@@ -34,11 +35,12 @@ type Repository interface {
 }
 
 type PostgresRepository struct {
-	q *generated.Queries
+	pool *pgxpool.Pool
+	q    *generated.Queries
 }
 
 func NewRepository(db *pgxpool.Pool) *PostgresRepository {
-	return &PostgresRepository{q: generated.New(db)}
+	return &PostgresRepository{pool: db, q: generated.New(db)}
 }
 
 func (r *PostgresRepository) CreateAccount(ctx context.Context, params CreateAccountParams) (Account, error) {
@@ -47,15 +49,57 @@ func (r *PostgresRepository) CreateAccount(ctx context.Context, params CreateAcc
 		Email:        params.Email,
 		PasswordHash: params.PasswordHash,
 		Role:         params.Role,
+		SiteID:       params.SiteID,
 	})
 	if err != nil {
-		var pgErr *pgconn.PgError
-		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-			return Account{}, ErrDuplicateEmail
-		}
-		return Account{}, fmt.Errorf("create account: %w", err)
+		return Account{}, translateUserWriteError(err)
 	}
 	return AccountFromRow(row), nil
+}
+
+// CreateAccountWithOrganization provisions a tenant for a self-serve signup: the
+// organization, its first site, and the first user are written in one transaction,
+// so a rejected registration leaves no orphaned org or site behind.
+func (r *PostgresRepository) CreateAccountWithOrganization(ctx context.Context, organizationName, siteName string, params CreateAccountParams) (Account, error) {
+	var account Account
+	err := pgx.BeginFunc(ctx, r.pool, func(tx pgx.Tx) error {
+		q := r.q.WithTx(tx)
+		org, err := q.CreateOrganization(ctx, organizationName)
+		if err != nil {
+			return fmt.Errorf("create organization: %w", err)
+		}
+		site, err := q.CreateSite(ctx, generated.CreateSiteParams{
+			OrganizationID: org.ID,
+			Name:           siteName,
+		})
+		if err != nil {
+			return fmt.Errorf("create site: %w", err)
+		}
+		row, err := q.CreateUser(ctx, generated.CreateUserParams{
+			Name:         params.Name,
+			Email:        params.Email,
+			PasswordHash: params.PasswordHash,
+			Role:         params.Role,
+			SiteID:       site.ID,
+		})
+		if err != nil {
+			return translateUserWriteError(err)
+		}
+		account = AccountFromRow(row)
+		return nil
+	})
+	if err != nil {
+		return Account{}, err
+	}
+	return account, nil
+}
+
+func translateUserWriteError(err error) error {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+		return ErrDuplicateEmail
+	}
+	return fmt.Errorf("create account: %w", err)
 }
 
 func (r *PostgresRepository) GetAccountByID(ctx context.Context, id uuid.UUID) (Account, error) {
@@ -199,6 +243,7 @@ func AccountFromRow(row generated.User) Account {
 		Email:           row.Email,
 		PasswordHash:    row.PasswordHash,
 		Role:            row.Role,
+		SiteID:          row.SiteID,
 		EmailVerifiedAt: verifiedAt,
 		CreatedAt:       row.CreatedAt,
 		UpdatedAt:       row.UpdatedAt,
