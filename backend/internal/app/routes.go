@@ -14,13 +14,14 @@ import (
 )
 
 type routeDependencies struct {
-	authHandler   *auth.Handler
-	usersHandler  *users.Handler
-	authRequired  fiber.Handler
-	adminRequired fiber.Handler
-	rateLimit     config.RateLimitConfig
-	storage       fiber.Storage
-	dbPing        func(context.Context) error
+	authHandler  *auth.Handler
+	usersHandler *users.Handler
+	authRequired fiber.Handler
+	userRead     fiber.Handler
+	userDelete   fiber.Handler
+	rateLimit    config.RateLimitConfig
+	storage      fiber.Storage
+	dbPing       func(context.Context) error
 }
 
 func registerRoutes(app *fiber.App, deps routeDependencies) {
@@ -38,5 +39,5 @@ func registerRoutes(app *fiber.App, deps routeDependencies) {
 
 	api := app.Group("/api/v1")
 	auth.RegisterRoutes(api, deps.authHandler, deps.authRequired, deps.rateLimit, deps.storage)
-	users.RegisterRoutes(api, deps.usersHandler, deps.authRequired, deps.adminRequired)
+	users.RegisterRoutes(api, deps.usersHandler, deps.authRequired, deps.userRead, deps.userDelete)
 }

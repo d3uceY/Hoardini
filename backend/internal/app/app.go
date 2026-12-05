@@ -19,6 +19,7 @@ import (
 	"github.com/d3uceY/Hoardini/backend/internal/modules/users"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/apperror"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/authn"
+	"github.com/d3uceY/Hoardini/backend/internal/platform/authz"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/mailer"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/password"
 )
@@ -61,6 +62,16 @@ func New(cfg config.Config, logger *slog.Logger) (_ *Application, err error) {
 			_ = redisStore.Close()
 		}
 		db.Close()
+	}
+
+	// The authorization catalogue lives in code; bring the database in line with
+	// it on every boot so role and permission edits need a restart, not a migration.
+	syncCtx, syncCancel := context.WithTimeout(context.Background(), cfg.Database.ConnectTimeout)
+	syncErr := authz.Sync(syncCtx, db)
+	syncCancel()
+	if syncErr != nil {
+		cleanup()
+		return nil, fmt.Errorf("sync authorization catalogue: %w", syncErr)
 	}
 
 	tokens, err := authn.NewManager(cfg.Auth.JWTSecret, cfg.Auth.JWTIssuer, cfg.Auth.AccessTTL)
@@ -114,14 +125,16 @@ func New(cfg config.Config, logger *slog.Logger) (_ *Application, err error) {
 	middleware.Register(httpApp, cfg, logger, storage)
 
 	authMiddleware := middleware.AuthRequired(tokens)
+	permissionResolver := authz.NewResolver(db)
 	registerRoutes(httpApp, routeDependencies{
-		authHandler:   auth.NewHandler(authService),
-		usersHandler:  users.NewHandler(usersService),
-		authRequired:  authMiddleware,
-		adminRequired: middleware.RequireRole(authn.RoleAdmin),
-		rateLimit:     cfg.RateLimit,
-		storage:       storage,
-		dbPing:        db.Ping,
+		authHandler:  auth.NewHandler(authService),
+		usersHandler: users.NewHandler(usersService),
+		authRequired: authMiddleware,
+		userRead:     middleware.RequirePermission(permissionResolver, authz.PermUserRead),
+		userDelete:   middleware.RequirePermission(permissionResolver, authz.PermUserDelete),
+		rateLimit:    cfg.RateLimit,
+		storage:      storage,
+		dbPing:       db.Ping,
 	})
 
 	return &Application{HTTP: httpApp, DB: db, Redis: redisStore}, nil
