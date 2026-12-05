@@ -15,10 +15,28 @@ import (
 	"github.com/google/uuid"
 )
 
+// Role names mirror the seeded rows in the roles table (migration 00004).
 const (
-	RoleUser  = "user"
-	RoleAdmin = "admin"
+	RoleOwner   = "owner"
+	RoleAdmin   = "admin"
+	RoleManager = "manager"
+	RoleStaff   = "staff"
+	RoleViewer  = "viewer"
 )
+
+var validRoles = map[string]struct{}{
+	RoleOwner:   {},
+	RoleAdmin:   {},
+	RoleManager: {},
+	RoleStaff:   {},
+	RoleViewer:  {},
+}
+
+// ValidRole reports whether role is one of the roles in the catalog.
+func ValidRole(role string) bool {
+	_, ok := validRoles[role]
+	return ok
+}
 
 var ErrInvalidToken = errors.New("invalid access token")
 
@@ -96,7 +114,7 @@ func (m *Manager) Parse(raw string) (Principal, error) {
 	if err != nil || !token.Valid {
 		return Principal{}, ErrInvalidToken
 	}
-	if parsed.TokenType != "access" || (parsed.Role != RoleUser && parsed.Role != RoleAdmin) {
+	if parsed.TokenType != "access" || !ValidRole(parsed.Role) {
 		return Principal{}, ErrInvalidToken
 	}
 	userID, err := uuid.Parse(parsed.Subject)

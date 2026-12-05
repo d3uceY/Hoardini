@@ -42,7 +42,7 @@ func TestManagerRejectsExpiredAndTamperedTokens(t *testing.T) {
 	}
 	fixed := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 	manager.now = func() time.Time { return fixed }
-	issued, err := manager.Issue(uuid.New(), RoleUser)
+	issued, err := manager.Issue(uuid.New(), RoleStaff)
 	if err != nil {
 		t.Fatalf("Issue() error = %v", err)
 	}
@@ -61,7 +61,7 @@ func TestManagerRejectsExpiredAndTamperedTokens(t *testing.T) {
 func TestManagerRejectsWrongIssuer(t *testing.T) {
 	first, _ := NewManager(strings.Repeat("k", 32), "issuer-one", time.Minute)
 	second, _ := NewManager(strings.Repeat("k", 32), "issuer-two", time.Minute)
-	issued, err := first.Issue(uuid.New(), RoleUser)
+	issued, err := first.Issue(uuid.New(), RoleStaff)
 	if err != nil {
 		t.Fatalf("Issue() error = %v", err)
 	}
