@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"context"
 	"io"
 	"log/slog"
 	"net/http"
@@ -14,7 +15,29 @@ import (
 
 	"github.com/d3uceY/Hoardini/backend/internal/platform/apperror"
 	"github.com/d3uceY/Hoardini/backend/internal/platform/authn"
+	"github.com/d3uceY/Hoardini/backend/internal/platform/authz"
 )
+
+// fakeResolver mirrors authz.Resolver: role grants from the catalogue plus any
+// per-user extras registered by a test.
+type fakeResolver struct {
+	extras map[uuid.UUID][]string
+	err    error
+}
+
+func (f fakeResolver) Effective(_ context.Context, userID uuid.UUID, role string) (authz.PermissionSet, error) {
+	if f.err != nil {
+		return nil, f.err
+	}
+	set := make(authz.PermissionSet)
+	for _, key := range authz.PermissionsForRole(role) {
+		set[key] = struct{}{}
+	}
+	for _, key := range f.extras[userID] {
+		set[key] = struct{}{}
+	}
+	return set, nil
+}
 
 func testTokenManager(t *testing.T) *authn.Manager {
 	t.Helper()
@@ -58,7 +81,7 @@ func TestAuthRequired(t *testing.T) {
 	}
 
 	userID := uuid.New()
-	token, err := manager.Issue(userID, authn.RoleUser)
+	token, err := manager.Issue(userID, authn.RoleStaff)
 	if err != nil {
 		t.Fatalf("Issue() error = %v", err)
 	}
@@ -70,18 +93,140 @@ func TestAuthRequired(t *testing.T) {
 func TestRequireRole(t *testing.T) {
 	manager := testTokenManager(t)
 	app := fiber.New(fiber.Config{ErrorHandler: testErrorHandler()})
-	app.Get("/admin", AuthRequired(manager), RequireRole(authn.RoleAdmin), func(c fiber.Ctx) error {
+	app.Get("/admin", AuthRequired(manager), RequireRole(authn.RoleOwner, authn.RoleAdmin), func(c fiber.Ctx) error {
 		return c.SendStatus(http.StatusNoContent)
 	})
 
-	userToken, _ := manager.Issue(uuid.New(), authn.RoleUser)
-	if status := request(t, app, "/admin", "Bearer "+userToken); status != http.StatusForbidden {
-		t.Fatalf("user status = %d", status)
+	staffToken, _ := manager.Issue(uuid.New(), authn.RoleStaff)
+	if status := request(t, app, "/admin", "Bearer "+staffToken); status != http.StatusForbidden {
+		t.Fatalf("staff status = %d", status)
 	}
 
 	adminToken, _ := manager.Issue(uuid.New(), authn.RoleAdmin)
 	if status := request(t, app, "/admin", "Bearer "+adminToken); status != http.StatusNoContent {
 		t.Fatalf("admin status = %d", status)
+	}
+
+	ownerToken, _ := manager.Issue(uuid.New(), authn.RoleOwner)
+	if status := request(t, app, "/admin", "Bearer "+ownerToken); status != http.StatusNoContent {
+		t.Fatalf("owner status = %d", status)
+	}
+}
+
+func TestRequirePermission(t *testing.T) {
+	manager := testTokenManager(t)
+	app := fiber.New(fiber.Config{ErrorHandler: testErrorHandler()})
+	app.Get("/items", AuthRequired(manager), RequirePermission(fakeResolver{}, authz.PermItemCreate), func(c fiber.Ctx) error {
+		return c.SendStatus(http.StatusNoContent)
+	})
+
+	if status := request(t, app, "/items", ""); status != http.StatusUnauthorized {
+		t.Fatalf("missing token status = %d", status)
+	}
+
+	viewerToken, _ := manager.Issue(uuid.New(), authn.RoleViewer)
+	if status := request(t, app, "/items", "Bearer "+viewerToken); status != http.StatusForbidden {
+		t.Fatalf("viewer status = %d", status)
+	}
+
+	staffToken, _ := manager.Issue(uuid.New(), authn.RoleStaff)
+	if status := request(t, app, "/items", "Bearer "+staffToken); status != http.StatusForbidden {
+		t.Fatalf("staff status = %d", status)
+	}
+
+	managerToken, _ := manager.Issue(uuid.New(), authn.RoleManager)
+	if status := request(t, app, "/items", "Bearer "+managerToken); status != http.StatusNoContent {
+		t.Fatalf("manager status = %d", status)
+	}
+}
+
+func TestRequirePermissionAcceptsAnyOf(t *testing.T) {
+	manager := testTokenManager(t)
+	app := fiber.New(fiber.Config{ErrorHandler: testErrorHandler()})
+	app.Get("/either", AuthRequired(manager), RequirePermission(fakeResolver{}, authz.PermStockMovementCreate, authz.PermItemDelete), func(c fiber.Ctx) error {
+		return c.SendStatus(http.StatusNoContent)
+	})
+
+	staffToken, _ := manager.Issue(uuid.New(), authn.RoleStaff)
+	if status := request(t, app, "/either", "Bearer "+staffToken); status != http.StatusNoContent {
+		t.Fatalf("staff status = %d", status)
+	}
+
+	viewerToken, _ := manager.Issue(uuid.New(), authn.RoleViewer)
+	if status := request(t, app, "/either", "Bearer "+viewerToken); status != http.StatusForbidden {
+		t.Fatalf("viewer status = %d", status)
+	}
+}
+
+func TestRequireAccessAcceptsRolesOrPermissions(t *testing.T) {
+	manager := testTokenManager(t)
+	app := fiber.New(fiber.Config{ErrorHandler: testErrorHandler()})
+	app.Get("/reports", AuthRequired(manager), RequireAccess(fakeResolver{}, authn.RoleStaff, authz.PermReportExport), func(c fiber.Ctx) error {
+		return c.SendStatus(http.StatusNoContent)
+	})
+
+	staffToken, _ := manager.Issue(uuid.New(), authn.RoleStaff)
+	if status := request(t, app, "/reports", "Bearer "+staffToken); status != http.StatusNoContent {
+		t.Fatalf("staff by role status = %d", status)
+	}
+
+	managerToken, _ := manager.Issue(uuid.New(), authn.RoleManager)
+	if status := request(t, app, "/reports", "Bearer "+managerToken); status != http.StatusNoContent {
+		t.Fatalf("manager by permission status = %d", status)
+	}
+
+	viewerToken, _ := manager.Issue(uuid.New(), authn.RoleViewer)
+	if status := request(t, app, "/reports", "Bearer "+viewerToken); status != http.StatusForbidden {
+		t.Fatalf("viewer status = %d", status)
+	}
+}
+
+func TestDenyRole(t *testing.T) {
+	manager := testTokenManager(t)
+	app := fiber.New(fiber.Config{ErrorHandler: testErrorHandler()})
+	app.Get("/locked", AuthRequired(manager), DenyRole(authn.RoleViewer, authn.RoleStaff), func(c fiber.Ctx) error {
+		return c.SendStatus(http.StatusNoContent)
+	})
+
+	viewerToken, _ := manager.Issue(uuid.New(), authn.RoleViewer)
+	if status := request(t, app, "/locked", "Bearer "+viewerToken); status != http.StatusForbidden {
+		t.Fatalf("viewer status = %d", status)
+	}
+
+	staffToken, _ := manager.Issue(uuid.New(), authn.RoleStaff)
+	if status := request(t, app, "/locked", "Bearer "+staffToken); status != http.StatusForbidden {
+		t.Fatalf("staff status = %d", status)
+	}
+
+	managerToken, _ := manager.Issue(uuid.New(), authn.RoleManager)
+	if status := request(t, app, "/locked", "Bearer "+managerToken); status != http.StatusNoContent {
+		t.Fatalf("manager status = %d", status)
+	}
+}
+
+func TestRequirePermissionIncludesUserExtras(t *testing.T) {
+	manager := testTokenManager(t)
+	grantedUser := uuid.New()
+	resolver := fakeResolver{extras: map[uuid.UUID][]string{
+		grantedUser: {authz.PermItemCreate},
+	}}
+	app := fiber.New(fiber.Config{ErrorHandler: testErrorHandler()})
+	app.Get("/items", AuthRequired(manager), RequirePermission(resolver, authz.PermItemCreate), func(c fiber.Ctx) error {
+		if _, ok := PermissionsFrom(c); !ok {
+			t.Error("expected the resolved permission set on the request")
+		}
+		return c.SendStatus(http.StatusNoContent)
+	})
+
+	// A viewer's role does not grant item:create, but the extra grant does.
+	grantedToken, _ := manager.Issue(grantedUser, authn.RoleViewer)
+	if status := request(t, app, "/items", "Bearer "+grantedToken); status != http.StatusNoContent {
+		t.Fatalf("granted viewer status = %d", status)
+	}
+
+	plainToken, _ := manager.Issue(uuid.New(), authn.RoleViewer)
+	if status := request(t, app, "/items", "Bearer "+plainToken); status != http.StatusForbidden {
+		t.Fatalf("plain viewer status = %d", status)
 	}
 }
 
