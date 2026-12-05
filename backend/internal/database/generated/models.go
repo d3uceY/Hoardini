@@ -20,6 +20,13 @@ type EmailVerificationToken struct {
 	CreatedAt time.Time
 }
 
+type Organization struct {
+	ID        uuid.UUID
+	Name      string
+	CreatedAt time.Time
+	UpdatedAt time.Time
+}
+
 type PasswordResetToken struct {
 	ID        uuid.UUID
 	UserID    uuid.UUID
@@ -27,6 +34,15 @@ type PasswordResetToken struct {
 	ExpiresAt time.Time
 	UsedAt    pgtype.Timestamptz
 	CreatedAt time.Time
+}
+
+type Permission struct {
+	ID          int32
+	Key         string
+	Label       string
+	Description string
+	Domain      string
+	CreatedAt   time.Time
 }
 
 type RefreshToken struct {
@@ -38,8 +54,40 @@ type RefreshToken struct {
 	CreatedAt time.Time
 }
 
+type Role struct {
+	ID          int32
+	Name        string
+	Description string
+	CreatedAt   time.Time
+}
+
+type RolePermission struct {
+	ID           int32
+	RoleID       int32
+	PermissionID int32
+	CreatedAt    time.Time
+}
+
+type Site struct {
+	ID             uuid.UUID
+	OrganizationID uuid.UUID
+	Name           string
+	CreatedAt      time.Time
+	UpdatedAt      time.Time
+}
+
+type SiteSetting struct {
+	SiteID            uuid.UUID
+	Currency          string
+	Timezone          string
+	LowStockThreshold int32
+	CreatedAt         time.Time
+	UpdatedAt         time.Time
+}
+
 type User struct {
 	ID              uuid.UUID
+	SiteID          uuid.UUID
 	Name            string
 	Email           string
 	PasswordHash    string
@@ -47,4 +95,11 @@ type User struct {
 	EmailVerifiedAt pgtype.Timestamptz
 	CreatedAt       time.Time
 	UpdatedAt       time.Time
+}
+
+type UserPermission struct {
+	ID           int32
+	UserID       uuid.UUID
+	PermissionID int32
+	CreatedAt    time.Time
 }

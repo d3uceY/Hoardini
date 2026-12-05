@@ -1,20 +1,20 @@
 -- name: CreateUser :one
-INSERT INTO users (name, email, password_hash, role)
-VALUES (sqlc.arg(name), LOWER(sqlc.arg(email)), sqlc.arg(password_hash), sqlc.arg(role))
-RETURNING id, name, email, password_hash, role, email_verified_at, created_at, updated_at;
+INSERT INTO users (name, email, password_hash, role, site_id)
+VALUES (sqlc.arg(name), LOWER(sqlc.arg(email)), sqlc.arg(password_hash), sqlc.arg(role), sqlc.arg(site_id))
+RETURNING id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at;
 
 -- name: GetUserByID :one
-SELECT id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+SELECT id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 FROM users
 WHERE id = $1;
 
 -- name: GetUserByEmail :one
-SELECT id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+SELECT id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 FROM users
 WHERE LOWER(email) = LOWER(sqlc.arg(email));
 
 -- name: ListUsers :many
-SELECT id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+SELECT id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 FROM users
 ORDER BY created_at DESC, id DESC
 LIMIT $1 OFFSET $2;
@@ -26,7 +26,7 @@ SELECT COUNT(*) FROM users;
 UPDATE users
 SET name = $2
 WHERE id = $1
-RETURNING id, name, email, password_hash, role, email_verified_at, created_at, updated_at;
+RETURNING id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at;
 
 -- name: UpdateUserPassword :exec
 UPDATE users

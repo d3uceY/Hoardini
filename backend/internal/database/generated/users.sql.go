@@ -23,9 +23,9 @@ func (q *Queries) CountUsers(ctx context.Context) (int64, error) {
 }
 
 const createUser = `-- name: CreateUser :one
-INSERT INTO users (name, email, password_hash, role)
-VALUES ($1, LOWER($2), $3, $4)
-RETURNING id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+INSERT INTO users (name, email, password_hash, role, site_id)
+VALUES ($1, LOWER($2), $3, $4, $5)
+RETURNING id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 `
 
 type CreateUserParams struct {
@@ -33,6 +33,7 @@ type CreateUserParams struct {
 	Email        string
 	PasswordHash string
 	Role         string
+	SiteID       uuid.UUID
 }
 
 func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, error) {
@@ -41,10 +42,12 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 		arg.Email,
 		arg.PasswordHash,
 		arg.Role,
+		arg.SiteID,
 	)
 	var i User
 	err := row.Scan(
 		&i.ID,
+		&i.SiteID,
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
@@ -70,7 +73,7 @@ func (q *Queries) DeleteUser(ctx context.Context, id uuid.UUID) (int64, error) {
 }
 
 const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+SELECT id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 FROM users
 WHERE LOWER(email) = LOWER($1)
 `
@@ -80,6 +83,7 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error
 	var i User
 	err := row.Scan(
 		&i.ID,
+		&i.SiteID,
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
@@ -92,7 +96,7 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error
 }
 
 const getUserByID = `-- name: GetUserByID :one
-SELECT id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+SELECT id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 FROM users
 WHERE id = $1
 `
@@ -102,6 +106,7 @@ func (q *Queries) GetUserByID(ctx context.Context, id uuid.UUID) (User, error) {
 	var i User
 	err := row.Scan(
 		&i.ID,
+		&i.SiteID,
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
@@ -114,7 +119,7 @@ func (q *Queries) GetUserByID(ctx context.Context, id uuid.UUID) (User, error) {
 }
 
 const listUsers = `-- name: ListUsers :many
-SELECT id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+SELECT id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 FROM users
 ORDER BY created_at DESC, id DESC
 LIMIT $1 OFFSET $2
@@ -136,6 +141,7 @@ func (q *Queries) ListUsers(ctx context.Context, arg ListUsersParams) ([]User, e
 		var i User
 		if err := rows.Scan(
 			&i.ID,
+			&i.SiteID,
 			&i.Name,
 			&i.Email,
 			&i.PasswordHash,
@@ -169,7 +175,7 @@ const updateUser = `-- name: UpdateUser :one
 UPDATE users
 SET name = $2
 WHERE id = $1
-RETURNING id, name, email, password_hash, role, email_verified_at, created_at, updated_at
+RETURNING id, site_id, name, email, password_hash, role, email_verified_at, created_at, updated_at
 `
 
 type UpdateUserParams struct {
@@ -182,6 +188,7 @@ func (q *Queries) UpdateUser(ctx context.Context, arg UpdateUserParams) (User, e
 	var i User
 	err := row.Scan(
 		&i.ID,
+		&i.SiteID,
 		&i.Name,
 		&i.Email,
 		&i.PasswordHash,
