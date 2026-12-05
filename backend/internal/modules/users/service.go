@@ -50,7 +50,7 @@ func (s *Service) List(ctx context.Context, page, limit int) ([]auth.AccountResp
 }
 
 func (s *Service) Get(ctx context.Context, id, requesterID uuid.UUID, requesterRole string) (auth.AccountResponse, error) {
-	if id != requesterID && requesterRole != authn.RoleAdmin {
+	if id != requesterID && requesterRole != authn.RoleAdmin && requesterRole != authn.RoleOwner {
 		return auth.AccountResponse{}, apperror.Forbidden("You may only access your own profile")
 	}
 	user, err := s.repo.GetByID(ctx, id)

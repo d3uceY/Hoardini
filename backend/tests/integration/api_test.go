@@ -244,9 +244,11 @@ func TestAPIFlowAgainstPostgreSQL(t *testing.T) {
 	if status != http.StatusOK {
 		t.Fatalf("users me = %d", status)
 	}
+	// The registrant becomes the owner of the site created with the account, so
+	// listing users is allowed for them.
 	status, body = doJSON(t, httpApp, http.MethodGet, "/api/v1/users", nil, login.Tokens.AccessToken)
-	if status != http.StatusForbidden {
-		t.Fatalf("non-admin list = %d", status)
+	if status != http.StatusOK {
+		t.Fatalf("owner list = %d %+v", status, body)
 	}
 	status, _ = doJSON(t, httpApp, http.MethodGet, "/api/v1/users/me", nil, "")
 	if status != http.StatusUnauthorized {

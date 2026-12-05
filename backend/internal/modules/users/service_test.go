@@ -97,13 +97,13 @@ func requireAppError(t *testing.T, err error, status int, code string) {
 func TestGetEnforcesOwnershipUnlessAdmin(t *testing.T) {
 	repo := newFakeRepository()
 	service := NewService(repo)
-	owner := repo.add("Owner", "owner@example.com", authn.RoleUser)
-	other := repo.add("Other", "other@example.com", authn.RoleUser)
+	owner := repo.add("Owner", "owner@example.com", authn.RoleStaff)
+	other := repo.add("Other", "other@example.com", authn.RoleStaff)
 
-	if _, err := service.Get(context.Background(), owner.ID, owner.ID, authn.RoleUser); err != nil {
+	if _, err := service.Get(context.Background(), owner.ID, owner.ID, authn.RoleStaff); err != nil {
 		t.Fatalf("owner Get() error = %v", err)
 	}
-	if _, err := service.Get(context.Background(), other.ID, owner.ID, authn.RoleUser); err == nil {
+	if _, err := service.Get(context.Background(), other.ID, owner.ID, authn.RoleStaff); err == nil {
 		t.Fatal("expected forbidden error")
 	} else {
 		requireAppError(t, err, 403, "FORBIDDEN")
@@ -111,12 +111,15 @@ func TestGetEnforcesOwnershipUnlessAdmin(t *testing.T) {
 	if _, err := service.Get(context.Background(), other.ID, owner.ID, authn.RoleAdmin); err != nil {
 		t.Fatalf("admin Get() error = %v", err)
 	}
+	if _, err := service.Get(context.Background(), other.ID, owner.ID, authn.RoleOwner); err != nil {
+		t.Fatalf("owner role Get() error = %v", err)
+	}
 }
 
 func TestUpdateProfileTrimsName(t *testing.T) {
 	repo := newFakeRepository()
 	service := NewService(repo)
-	user := repo.add("Old", "old@example.com", authn.RoleUser)
+	user := repo.add("Old", "old@example.com", authn.RoleStaff)
 
 	updated, err := service.UpdateProfile(context.Background(), user.ID, UpdateUserRequest{Name: "  New Name  "})
 	if err != nil {
@@ -135,7 +138,7 @@ func TestListPaginatesAndValidates(t *testing.T) {
 	repo := newFakeRepository()
 	service := NewService(repo)
 	for _, name := range []string{"One", "Two", "Three"} {
-		repo.add(name, name+"@example.com", authn.RoleUser)
+		repo.add(name, name+"@example.com", authn.RoleStaff)
 	}
 
 	page, meta, err := service.List(context.Background(), 2, 2)
@@ -156,7 +159,7 @@ func TestListPaginatesAndValidates(t *testing.T) {
 func TestDeleteReportsRepositoryErrors(t *testing.T) {
 	repo := newFakeRepository()
 	service := NewService(repo)
-	user := repo.add("Delete Me", "delete@example.com", authn.RoleUser)
+	user := repo.add("Delete Me", "delete@example.com", authn.RoleStaff)
 
 	if err := service.Delete(context.Background(), user.ID); err != nil {
 		t.Fatalf("Delete() error = %v", err)
